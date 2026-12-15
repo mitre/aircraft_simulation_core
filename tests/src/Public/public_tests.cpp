@@ -1513,6 +1513,17 @@ TEST(FlightEnvelopeSpeedLimiter, limit_speed_command) {
    ASSERT_EQ(limited_speed, flap_speeds.cas_cruise_minimum);
 
    limited_speed = flight_envelope_speed_limiter.LimitSpeedCommand(
+         Units::ZERO_SPEED, flight_envelope.V_mo + Units::KnotsSpeed(1), Units::ZERO_SPEED,
+         Units::ZERO_LENGTH, Units::ZERO_LENGTH, Units::ZERO_LENGTH, bada_utils::FlapConfiguration::CRUISE);
+   ASSERT_EQ(limited_speed, flight_envelope.V_mo);
+
+   const Units::Speed cruise_ias = Units::KnotsSpeed(230);
+   limited_speed = flight_envelope_speed_limiter.LimitSpeedCommand(
+         Units::ZERO_SPEED, cruise_ias, Units::ZERO_SPEED,
+         Units::ZERO_LENGTH, Units::ZERO_LENGTH, Units::ZERO_LENGTH, bada_utils::FlapConfiguration::CRUISE);
+   ASSERT_EQ(limited_speed, cruise_ias);
+
+   limited_speed = flight_envelope_speed_limiter.LimitSpeedCommand(
          Units::ZERO_SPEED, flap_speeds.cas_approach_maximum + Units::KnotsSpeed(1), Units::ZERO_SPEED,
          Units::ZERO_LENGTH, Units::ZERO_LENGTH, Units::ZERO_LENGTH, bada_utils::FlapConfiguration::APPROACH);
    ASSERT_EQ(limited_speed, flap_speeds.cas_approach_maximum);

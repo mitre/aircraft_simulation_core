@@ -48,10 +48,7 @@ Units::Speed FlightEnvelopeSpeedLimiter::LimitSpeedCommand(
          }
          return limited_ias;
       case bada_utils::FlapConfiguration::CRUISE:
-         if (limited_ias < m_flap_speeds.cas_cruise_minimum) {
-            return m_flap_speeds.cas_cruise_minimum;
-         }
-         return limited_ias;
+         return Units::min(Units::max(limited_ias, m_flap_speeds.cas_cruise_minimum), m_flight_envelope.V_mo);
       case bada_utils::FlapConfiguration::APPROACH:
          if (limited_ias < m_flap_speeds.cas_approach_minimum) {
             return m_flap_speeds.cas_approach_minimum;
