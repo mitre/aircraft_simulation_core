@@ -42,7 +42,7 @@ if(NOT TARGET log4cplus::log4cplus)
    CPMAddPackage(
       NAME log4cplus
       GITHUB_REPOSITORY log4cplus/log4cplus
-      GIT_TAG REL_2_1_2
+      GIT_TAG REL_2_2_1
       OPTIONS
          "BUILD_SHARED_LIBS FALSE"
          "LOG4CPLUS_BUILD_TESTING FALSE"
@@ -56,7 +56,7 @@ if(NOT TARGET geolib)
    CPMAddPackage(
       NAME geolib_idealab
       GIT_REPOSITORY https://github.com/mitre/geodetic_library.git
-      GIT_TAG v3.2.9
+      GIT_TAG 3.2.10
    )
    set(SIMCORE_INSTALL_GEOLIB_COMPAT ON)
 endif()
@@ -76,7 +76,7 @@ if(NOT TARGET nlohmann_json::nlohmann_json)
    CPMAddPackage(
       NAME nlohmann_json
       GITHUB_REPOSITORY nlohmann/json
-      VERSION 3.11.3
+      VERSION 3.12.0
    )
    set(SIMCORE_INSTALL_NLOHMANN_JSON_COMPAT ON)
 endif()
